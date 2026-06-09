@@ -1,0 +1,23 @@
+{#
+  Hero banner component.
+  Fields (from twilight.json): title, subtitle, button_text, button_url, background_image
+#}
+<section class="jawhara-hero relative overflow-hidden"
+         {% if background_image %}style="background-image:url('{{ background_image }}')"{% endif %}>
+    <div class="hero-overlay"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="hero-content max-w-2xl py-24 md:py-36 text-center mx-auto">
+            <span class="hero-eyebrow">{{ store.slogan ?? trans('jawhara.hero_eyebrow') }}</span>
+            <h1 class="hero-title font-display">{{ title ?? trans('jawhara.hero_title') }}</h1>
+            {% if subtitle %}
+                <p class="hero-subtitle">{{ subtitle }}</p>
+            {% endif %}
+            {% if button_text %}
+                <a href="{{ button_url ?? store.url }}" class="btn-gold mt-8 inline-flex">
+                    {{ button_text }}
+                    <i class="sicon-{{ theme.is_rtl ? 'arrow-left' : 'arrow-right' }} ms-2"></i>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>

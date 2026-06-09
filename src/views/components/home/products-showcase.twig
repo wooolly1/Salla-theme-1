@@ -1,0 +1,21 @@
+{#
+  Curated products row, rendered by the salla-products-list web component.
+  Fields: title, products (array of ids), limit
+#}
+<section class="jawhara-showcase py-16 bg-ivory">
+    <div class="container mx-auto px-4">
+        {% if title %}
+            <header class="section-header text-center mb-12">
+                <span class="section-eyebrow">{{ trans('jawhara.curated_eyebrow') }}</span>
+                <h2 class="section-title font-display">{{ title }}</h2>
+            </header>
+        {% endif %}
+
+        <salla-products-list
+            class="horizontal-products"
+            source="selected"
+            source-value="{{ products|json_encode }}"
+            limit="{{ limit ?? 8 }}">
+        </salla-products-list>
+    </div>
+</section>

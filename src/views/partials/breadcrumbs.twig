@@ -1,0 +1,26 @@
+{#
+  Reusable breadcrumb trail.
+  Pass `breadcrumbs` (array of {url, title}) when including:
+  {% include 'partials.breadcrumbs' with { breadcrumbs: page.breadcrumbs } %}
+#}
+{% if theme.settings.get('show_breadcrumbs', true) and breadcrumbs is not empty %}
+    <nav class="jawhara-breadcrumbs" aria-label="breadcrumb">
+        <div class="container mx-auto px-4">
+            <ol class="flex flex-wrap items-center gap-2 py-4 text-sm text-charcoal-light">
+                <li>
+                    <a href="{{ store.url }}" class="hover:text-gold transition-colors">{{ trans('common.home') }}</a>
+                </li>
+                {% for crumb in breadcrumbs %}
+                    <li class="flex items-center gap-2">
+                        <i class="sicon-{{ theme.is_rtl ? 'arrow-left' : 'arrow-right' }} text-xs opacity-50"></i>
+                        {% if crumb.url and not loop.last %}
+                            <a href="{{ crumb.url }}" class="hover:text-gold transition-colors">{{ crumb.title }}</a>
+                        {% else %}
+                            <span class="text-gold font-medium">{{ crumb.title }}</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </nav>
+{% endif %}

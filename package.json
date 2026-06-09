@@ -1,0 +1,46 @@
+{
+  "name": "jawhara-salla-theme",
+  "version": "1.0.0",
+  "description": "Jawhara — a luxury Salla Twilight theme crafted for jewelry stores",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wooolly1/salla-theme-1.git"
+  },
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0",
+    "production": "webpack --mode production",
+    "prod": "webpack --mode production",
+    "development": "webpack --mode development",
+    "watch": "webpack --mode development --watch"
+  },
+  "author": "Walaa Adas",
+  "dependencies": {
+    "@babel/runtime": "^7.28.6",
+    "swiper": "^11.1.14"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/plugin-transform-runtime": "^7.29.0",
+    "@babel/preset-env": "^7.29.2",
+    "@salla.sa/twilight": "^2.14.457",
+    "@salla.sa/twilight-components": "^2.14.457",
+    "@salla.sa/twilight-tailwind-theme": "^2.14.457",
+    "@tailwindcss/forms": "^0.5.11",
+    "autoprefixer": "^10.4.21",
+    "babel-loader": "^10.0.0",
+    "copy-webpack-plugin": "^13.0.1",
+    "css-loader": "^6.5.0",
+    "css-minimizer-webpack-plugin": "^7.0.2",
+    "glob": "^13.0.6",
+    "mini-css-extract-plugin": "^2.10.0",
+    "postcss": "^8.5.6",
+    "postcss-import": "^16.1.1",
+    "postcss-loader": "^8.2.0",
+    "sass": "^1.99.0",
+    "sass-loader": "^16.0.6",
+    "tailwindcss": "^3.4.19",
+    "webpack": "^5.107.1",
+    "webpack-cli": "^5.0.1"
+  }
+}

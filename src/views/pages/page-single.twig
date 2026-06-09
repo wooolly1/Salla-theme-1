@@ -1,0 +1,12 @@
+{# Static CMS page (About, Policies, etc.) #}
+{% extends "layouts.master" %}
+
+{% block content %}
+    {% include 'partials.breadcrumbs' with { breadcrumbs: page.breadcrumbs } %}
+    <article class="container mx-auto px-4 py-10 max-w-3xl">
+        <h1 class="font-display text-3xl md:text-4xl text-charcoal text-center mb-8">{{ page.title|raw }}</h1>
+        <div class="prose max-w-none text-charcoal-light">
+            {{ page.content|raw }}
+        </div>
+    </article>
+{% endblock %}

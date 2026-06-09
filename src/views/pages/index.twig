@@ -1,0 +1,14 @@
+{#
+  Home page.
+  {% component home %} renders, in order, the custom components the merchant
+  has arranged in the dashboard (defined in twilight.json -> components).
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+    {% component home %}
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'home.js' | asset }}"></script>
+{% endblock %}

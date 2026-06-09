@@ -1,0 +1,30 @@
+{
+  "jawhara": {
+    "announcement": "شحن مجاني لجميع الطلبات فوق ٥٠٠ ريال — مع تغليف هدايا أنيق",
+    "hero_eyebrow": "مجوهرات فاخرة",
+    "hero_title": "تألقي بأناقة لا تُضاهى",
+    "hero_subtitle": "قطع مصنوعة يدوياً من أجود المعادن والأحجار الكريمة",
+    "shop_now": "تسوّقي الآن",
+    "collections_eyebrow": "اكتشفي",
+    "curated_eyebrow": "مختارة بعناية",
+    "testimonials_eyebrow": "آراء عميلاتنا",
+    "testimonials_title": "ماذا تقول عميلاتنا",
+    "certificate_title": "شهادة أصالة مرفقة",
+    "certificate_desc": "كل قطعة تأتي بشهادة تثبت أصالتها وجودتها",
+    "footer_about": "مجوهرات فاخرة مصنوعة بعناية لتدوم مدى الحياة.",
+    "footer_links": "روابط سريعة",
+    "newsletter_title": "انضمي إلى قائمتنا",
+    "newsletter_desc": "كوني أول من يعلم عن المجموعات الجديدة والعروض الحصرية",
+    "rights_reserved": "جميع الحقوق محفوظة",
+    "trust": {
+      "shipping_title": "شحن مجاني",
+      "shipping_desc": "للطلبات فوق ٥٠٠ ريال",
+      "authentic_title": "أصالة مضمونة",
+      "authentic_desc": "شهادة مع كل قطعة",
+      "secure_title": "دفع آمن",
+      "secure_desc": "حماية كاملة لبياناتك",
+      "gift_title": "تغليف هدايا",
+      "gift_desc": "تغليف أنيق مجاني"
+    }
+  }
+}

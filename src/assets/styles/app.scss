@@ -1,0 +1,15 @@
+/**
+ * Jawhara — main stylesheet
+ * A luxury jewelry theme: ivory canvas, charcoal ink, gold accents,
+ * Playfair Display for headings.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'components/base';
+@import 'components/buttons';
+@import 'components/header';
+@import 'components/footer';
+@import 'pages/home';
+@import 'pages/product';

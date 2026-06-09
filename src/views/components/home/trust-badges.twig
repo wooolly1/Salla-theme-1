@@ -1,0 +1,38 @@
+{#
+  Trust / reassurance strip.
+  Fields: show_free_shipping, show_authenticity, show_secure_payment, show_gift_wrap
+#}
+<section class="jawhara-trust py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {% if show_free_shipping ?? true %}
+                <div class="trust-item">
+                    <i class="sicon-shipping-fast"></i>
+                    <h3>{{ trans('jawhara.trust.shipping_title') }}</h3>
+                    <p>{{ trans('jawhara.trust.shipping_desc') }}</p>
+                </div>
+            {% endif %}
+            {% if show_authenticity ?? true %}
+                <div class="trust-item">
+                    <i class="sicon-shield-check"></i>
+                    <h3>{{ trans('jawhara.trust.authentic_title') }}</h3>
+                    <p>{{ trans('jawhara.trust.authentic_desc') }}</p>
+                </div>
+            {% endif %}
+            {% if show_secure_payment ?? true %}
+                <div class="trust-item">
+                    <i class="sicon-lock"></i>
+                    <h3>{{ trans('jawhara.trust.secure_title') }}</h3>
+                    <p>{{ trans('jawhara.trust.secure_desc') }}</p>
+                </div>
+            {% endif %}
+            {% if show_gift_wrap ?? true %}
+                <div class="trust-item">
+                    <i class="sicon-gift"></i>
+                    <h3>{{ trans('jawhara.trust.gift_title') }}</h3>
+                    <p>{{ trans('jawhara.trust.gift_desc') }}</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

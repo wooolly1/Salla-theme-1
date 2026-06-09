@@ -1,0 +1,61 @@
+{#
+  Site header: announcement bar, logo, primary menu, search & account actions.
+#}
+<header class="jawhara-header {{ theme.settings.get('header_is_sticky', true) ? 'is-sticky' : '' }}">
+
+    {# Announcement bar #}
+    <div class="header-announcement text-center text-sm py-2 px-4">
+        <i class="sicon-shipping-fast align-middle"></i>
+        <span class="align-middle">{{ trans('jawhara.announcement') }}</span>
+    </div>
+
+    <div class="header-main">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between gap-4 py-4">
+
+                {# Mobile menu toggle #}
+                <button class="lg:hidden text-2xl" onClick="salla.event.dispatch('menu::open')" aria-label="menu">
+                    <i class="sicon-menu"></i>
+                </button>
+
+                {# Logo #}
+                <a href="{{ store.url }}" class="header-logo shrink-0" aria-label="{{ store.name }}">
+                    {% if store.logo %}
+                        <img src="{{ store.logo }}" alt="{{ store.name }}" class="h-12 w-auto object-contain"/>
+                    {% else %}
+                        <span class="font-display text-2xl tracking-wide text-gold">{{ store.name }}</span>
+                    {% endif %}
+                </a>
+
+                {# Primary navigation #}
+                <nav class="hidden lg:block flex-1">
+                    <salla-menu class="main-menu" menu="header"></salla-menu>
+                </nav>
+
+                {# Actions #}
+                <div class="header-actions flex items-center gap-1 sm:gap-3 text-xl">
+                    <button onClick="salla.event.dispatch('search::open')" aria-label="{{ trans('common.elements.search') }}" class="action-btn">
+                        <i class="sicon-search"></i>
+                    </button>
+
+                    <a href="{{ user.id ? store.url ~ '/profile' : store.url ~ '/login' }}" class="action-btn" aria-label="{{ trans('common.elements.account') }}">
+                        <i class="sicon-user"></i>
+                    </a>
+
+                    <a href="{{ store.url }}/wishlist" class="action-btn relative" aria-label="{{ trans('common.elements.wishlist') }}">
+                        <i class="sicon-heart"></i>
+                        <salla-wishlist-count class="action-badge"></salla-wishlist-count>
+                    </a>
+
+                    <a href="{{ store.url }}/cart" class="action-btn relative" aria-label="{{ trans('pages.cart.title') }}">
+                        <i class="sicon-cart"></i>
+                        <salla-cart-summary class="action-badge" type="badge"></salla-cart-summary>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Mobile slide-in menu #}
+    <salla-menu class="mobile-menu" mobile menu="header"></salla-menu>
+</header>

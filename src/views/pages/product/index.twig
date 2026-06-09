@@ -1,0 +1,33 @@
+{#
+  Product listing / category page.
+  `salla-products-list` fetches and renders products for the current category.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+    {% include 'partials.breadcrumbs' with { breadcrumbs: page.breadcrumbs } %}
+
+    <section class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <h1 class="font-display text-3xl md:text-4xl text-charcoal">{{ page.title|raw }}</h1>
+            {% if category.description %}
+                <p class="mt-3 max-w-2xl mx-auto text-charcoal-light">{{ category.description }}</p>
+            {% endif %}
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            {% if store.settings.category.filters_enabled ?? true %}
+                <aside class="lg:w-72 shrink-0">
+                    <salla-filters></salla-filters>
+                </aside>
+            {% endif %}
+
+            <div class="flex-1">
+                <salla-products-list
+                    source="categories"
+                    source-value="[{{ category.id }}]">
+                </salla-products-list>
+            </div>
+        </div>
+    </section>
+{% endblock %}

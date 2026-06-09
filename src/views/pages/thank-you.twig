@@ -1,0 +1,19 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+    <section class="container mx-auto px-4 py-16 text-center max-w-2xl">
+        <div class="mx-auto w-20 h-20 rounded-full bg-gold/10 flex items-center justify-center">
+            <i class="sicon-check-circle text-4xl text-gold"></i>
+        </div>
+        <h1 class="font-display text-3xl text-charcoal mt-6">{{ trans('pages.thankyou.title') }}</h1>
+        <p class="text-charcoal-light mt-3">{{ trans('pages.thankyou.subtitle') }}</p>
+
+        {% if order %}
+            <div class="mt-8">
+                <salla-order-content order-id="{{ order.id }}"></salla-order-content>
+            </div>
+        {% endif %}
+
+        <a href="{{ store.url }}" class="btn-gold inline-flex mt-8">{{ trans('common.elements.continue_shopping') }}</a>
+    </section>
+{% endblock %}

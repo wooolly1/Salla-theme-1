@@ -1,0 +1,40 @@
+@layer base {
+  body {
+    @apply font-main text-charcoal bg-white antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-gold/20 text-charcoal;
+  }
+}
+
+/* Section heading pattern reused across home components */
+.section-eyebrow {
+  @apply inline-block text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-3;
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl text-charcoal;
+}
+
+.section-title::after {
+  content: '';
+  @apply block w-16 h-px bg-gold mx-auto mt-5;
+}
+
+.badge-sale {
+  @apply inline-block text-xs font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full bg-gold/15 text-gold-dark;
+}
+
+/* Breadcrumbs */
+.jawhara-breadcrumbs {
+  @apply border-b border-charcoal/5 bg-ivory/40;
+}

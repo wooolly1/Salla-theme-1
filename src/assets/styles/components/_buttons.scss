@@ -1,0 +1,18 @@
+.btn-gold {
+  @apply items-center justify-center gap-2 px-8 py-3 rounded-full
+         bg-gold text-white font-medium tracking-wide
+         shadow-luxe transition-all duration-300;
+
+  &:hover {
+    @apply bg-gold-dark -translate-y-0.5;
+  }
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full
+         border border-gold text-gold font-medium tracking-wide transition-all duration-300;
+
+  &:hover {
+    @apply bg-gold text-white;
+  }
+}

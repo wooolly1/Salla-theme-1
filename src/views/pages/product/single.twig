@@ -1,0 +1,113 @@
+{#
+  Single product page for a jewelry item.
+  Relies on Salla web components: salla-product-options, salla-add-product-button,
+  salla-product-availability, salla-rating-stars, etc.
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+    {% include 'partials.breadcrumbs' with { breadcrumbs: page.breadcrumbs } %}
+
+    <article class="container mx-auto px-4 py-8" id="product-{{ product.id }}">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+
+            {# Gallery #}
+            <div class="product-gallery">
+                <salla-slider
+                    class="product-slider"
+                    type="cards"
+                    {{ theme.settings.get('imageZoom', true) ? 'image-zoom' : '' }}>
+                    <div slot="items">
+                        {% for image in product.images %}
+                            <div class="slide rounded-2xl overflow-hidden bg-ivory">
+                                <img src="{{ image.url }}"
+                                     alt="{{ image.alt ?? product.name }}"
+                                     loading="{{ loop.first ? 'eager' : 'lazy' }}"
+                                     class="w-full h-full object-cover"/>
+                            </div>
+                        {% else %}
+                            <div class="slide rounded-2xl overflow-hidden bg-ivory">
+                                <img src="{{ theme.settings.get('placeholder')|asset }}" alt="{{ product.name }}" class="w-full"/>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </salla-slider>
+            </div>
+
+            {# Details #}
+            <div class="product-details">
+                <h1 class="font-display text-3xl md:text-4xl leading-tight text-charcoal">{{ product.name }}</h1>
+
+                {% if store.settings.rating_enabled and product.rating %}
+                    <div class="mt-3 flex items-center gap-2">
+                        <salla-rating-stars value="{{ product.rating.stars }}" readonly></salla-rating-stars>
+                        <span class="text-sm text-charcoal-light">({{ product.rating.count }})</span>
+                    </div>
+                {% endif %}
+
+                <div class="mt-5 flex items-baseline gap-3">
+                    <h2 class="text-3xl font-semibold text-gold">
+                        <salla-price-format value="{{ product.price }}"></salla-price-format>
+                    </h2>
+                    {% if product.on_sale %}
+                        <del class="text-lg text-charcoal-light/70">
+                            <salla-price-format value="{{ product.regular_price }}"></salla-price-format>
+                        </del>
+                        <span class="badge-sale">{{ trans('common.elements.sale') }}</span>
+                    {% endif %}
+                </div>
+
+                {% if theme.settings.get('show_certificate_badge', true) %}
+                    <div class="mt-5 flex items-center gap-3 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3">
+                        <i class="sicon-shield-check text-2xl text-gold"></i>
+                        <div>
+                            <p class="font-medium text-charcoal">{{ trans('jawhara.certificate_title') }}</p>
+                            <p class="text-sm text-charcoal-light">{{ trans('jawhara.certificate_desc') }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if product.description %}
+                    <div class="prose mt-6 text-charcoal-light max-w-none">
+                        {{ product.description|raw }}
+                    </div>
+                {% endif %}
+
+                <salla-product-availability product-id="{{ product.id }}" class="block mt-6">
+                    <salla-product-options product-id="{{ product.id }}"></salla-product-options>
+
+                    <div class="mt-6 flex items-stretch gap-3">
+                        <salla-quantity-input
+                            class="w-32"
+                            max="{{ product.max_quantity }}"
+                            value="1">
+                        </salla-quantity-input>
+
+                        <salla-add-product-button
+                            product-id="{{ product.id }}"
+                            class="flex-1">
+                        </salla-add-product-button>
+                    </div>
+                </salla-product-availability>
+
+                <div class="mt-5 flex items-center gap-4 text-sm">
+                    <salla-wishlist-button product-id="{{ product.id }}">
+                        <i class="sicon-heart"></i> {{ trans('common.elements.add_to_wishlist') }}
+                    </salla-wishlist-button>
+                </div>
+            </div>
+        </div>
+
+        {# Reviews #}
+        {% if store.settings.rating_enabled %}
+            <section class="mt-16">
+                <h2 class="font-display text-2xl text-charcoal mb-6">{{ trans('pages.product.reviews') }}</h2>
+                <salla-product-comments product-id="{{ product.id }}"></salla-product-comments>
+            </section>
+        {% endif %}
+    </article>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'product.js' | asset }}"></script>
+{% endblock %}

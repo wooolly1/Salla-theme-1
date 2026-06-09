@@ -1,0 +1,56 @@
+.jawhara-header {
+  @apply relative z-40 bg-white;
+
+  &.is-sticky {
+    @apply sticky top-0;
+  }
+}
+
+.header-announcement {
+  @apply bg-charcoal text-ivory;
+
+  i {
+    @apply text-gold me-1;
+  }
+}
+
+.header-main {
+  @apply border-b border-charcoal/5;
+}
+
+.action-btn {
+  @apply relative inline-flex items-center justify-center w-10 h-10 rounded-full
+         text-charcoal transition-colors;
+
+  &:hover {
+    @apply text-gold bg-ivory;
+  }
+}
+
+.action-badge {
+  @apply absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full
+         bg-gold text-white text-[10px] leading-[18px] text-center font-semibold;
+}
+
+.main-menu {
+  @apply flex items-center justify-center gap-7 text-sm font-medium;
+
+  a:hover {
+    @apply text-gold;
+  }
+}
+
+/* Dark top navigation variant */
+.topnav-is-dark {
+  .header-main {
+    @apply bg-charcoal border-charcoal-light;
+  }
+  .action-btn {
+    @apply text-ivory;
+    &:hover { @apply text-gold bg-charcoal-light; }
+  }
+  .main-menu a {
+    @apply text-ivory;
+    &:hover { @apply text-gold; }
+  }
+}

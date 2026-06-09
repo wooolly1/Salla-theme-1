@@ -1,0 +1,28 @@
+.jawhara-footer {
+  @apply bg-ivory text-charcoal;
+}
+
+.footer-is-dark .jawhara-footer {
+  @apply bg-charcoal text-ivory;
+}
+
+.footer-heading {
+  @apply font-display text-lg mb-5 text-gold;
+}
+
+.footer-social {
+  @apply inline-flex items-center justify-center w-9 h-9 rounded-full
+         border border-current/20 transition-all;
+
+  &:hover {
+    @apply bg-gold border-gold text-white;
+  }
+}
+
+.footer-bottom {
+  @apply border-t border-current/10;
+}
+
+.footer-payments i {
+  @apply text-2xl;
+}

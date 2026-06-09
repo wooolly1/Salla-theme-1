@@ -1,0 +1,75 @@
+/* ---------- Hero ---------- */
+.jawhara-hero {
+  @apply bg-charcoal bg-cover bg-center;
+}
+
+.hero-overlay {
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgba(26, 23, 20, 0.55) 0%, rgba(26, 23, 20, 0.75) 100%);
+}
+
+.hero-eyebrow {
+  @apply inline-block text-xs font-semibold uppercase tracking-[0.3em] text-gold-light mb-4;
+}
+
+.hero-title {
+  @apply text-4xl md:text-6xl font-semibold text-white leading-tight;
+}
+
+.hero-subtitle {
+  @apply mt-5 text-lg text-ivory/80 max-w-xl mx-auto leading-relaxed;
+}
+
+/* ---------- Collections ---------- */
+.collection-card {
+  @apply relative block overflow-hidden rounded-2xl aspect-[3/4] shadow-luxe;
+}
+
+.collection-card__image {
+  @apply absolute inset-0;
+}
+
+.collection-card__overlay {
+  @apply absolute inset-0 flex flex-col items-center justify-end text-center p-6;
+  background: linear-gradient(180deg, transparent 40%, rgba(26, 23, 20, 0.8) 100%);
+}
+
+.collection-card__title {
+  @apply text-xl text-white;
+}
+
+.collection-card__cta {
+  @apply mt-2 text-xs uppercase tracking-[0.2em] text-gold-light opacity-0 translate-y-2 transition-all duration-300;
+}
+
+.collection-card:hover .collection-card__cta {
+  @apply opacity-100 translate-y-0;
+}
+
+/* ---------- Trust badges ---------- */
+.trust-item {
+  @apply text-center px-4;
+
+  i {
+    @apply text-3xl text-gold mb-3 inline-block;
+  }
+  h3 {
+    @apply font-display text-base text-charcoal mb-1;
+  }
+  p {
+    @apply text-sm text-charcoal-light/80;
+  }
+}
+
+/* ---------- Testimonials ---------- */
+.testimonial-card {
+  @apply relative bg-charcoal-light/40 rounded-2xl p-8 border border-white/5;
+}
+
+.testimonial-quote {
+  @apply text-3xl text-gold/40 mb-4 inline-block;
+}
+
+.testimonial-card blockquote {
+  @apply text-ivory/90 leading-relaxed mb-5;
+}

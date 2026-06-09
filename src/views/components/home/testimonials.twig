@@ -1,0 +1,31 @@
+{#
+  Customer testimonials, powered by Salla's testimonials data when available.
+  Fields: title
+#}
+<section class="jawhara-testimonials py-16 bg-charcoal text-ivory">
+    <div class="container mx-auto px-4">
+        <header class="section-header text-center mb-12">
+            <span class="section-eyebrow text-gold-light">{{ trans('jawhara.testimonials_eyebrow') }}</span>
+            <h2 class="section-title font-display text-ivory">{{ title ?? trans('jawhara.testimonials_title') }}</h2>
+        </header>
+
+        {% if testimonials is defined and testimonials is not empty %}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for item in testimonials %}
+                    <figure class="testimonial-card">
+                        <i class="sicon-quote testimonial-quote"></i>
+                        <blockquote>{{ item.comment }}</blockquote>
+                        <figcaption>
+                            <span class="font-medium text-gold">{{ item.name }}</span>
+                            {% if item.rating %}
+                                <salla-rating-stars value="{{ item.rating }}" readonly></salla-rating-stars>
+                            {% endif %}
+                        </figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+        {% else %}
+            <salla-testimonials></salla-testimonials>
+        {% endif %}
+    </div>
+</section>

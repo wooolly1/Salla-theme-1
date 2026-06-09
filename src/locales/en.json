@@ -1,0 +1,30 @@
+{
+  "jawhara": {
+    "announcement": "Free shipping on orders over 500 SAR — with elegant gift wrapping",
+    "hero_eyebrow": "Fine Jewelry",
+    "hero_title": "Shine with Timeless Elegance",
+    "hero_subtitle": "Handcrafted pieces made from the finest metals and precious stones",
+    "shop_now": "Shop Now",
+    "collections_eyebrow": "Discover",
+    "curated_eyebrow": "Hand-picked",
+    "testimonials_eyebrow": "Client Stories",
+    "testimonials_title": "What Our Clients Say",
+    "certificate_title": "Authenticity Certificate Included",
+    "certificate_desc": "Every piece arrives with a certificate of authenticity and quality",
+    "footer_about": "Fine jewelry, thoughtfully crafted to last a lifetime.",
+    "footer_links": "Quick Links",
+    "newsletter_title": "Join Our List",
+    "newsletter_desc": "Be the first to know about new collections and exclusive offers",
+    "rights_reserved": "All rights reserved",
+    "trust": {
+      "shipping_title": "Free Shipping",
+      "shipping_desc": "On orders over 500 SAR",
+      "authentic_title": "Guaranteed Authentic",
+      "authentic_desc": "Certificate with every piece",
+      "secure_title": "Secure Payment",
+      "secure_desc": "Your data fully protected",
+      "gift_title": "Gift Wrapping",
+      "gift_desc": "Complimentary elegant wrap"
+    }
+  }
+}

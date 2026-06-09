@@ -1,0 +1,8 @@
+{% extends "layouts.master" %}
+
+{% block content %}
+    <section class="container mx-auto px-4 py-10">
+        <h1 class="font-display text-3xl text-charcoal text-center mb-10">{{ trans('pages.cart.title') }}</h1>
+        <salla-cart-summary></salla-cart-summary>
+    </section>
+{% endblock %}

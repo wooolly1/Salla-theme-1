@@ -1,0 +1,23 @@
+.product-slider {
+  @apply rounded-2xl overflow-hidden;
+
+  .slide {
+    @apply aspect-square;
+  }
+}
+
+.product-details {
+  salla-add-product-button::part(button) {
+    @apply bg-gold text-white rounded-full py-3 font-medium;
+  }
+
+  salla-add-product-button::part(button):hover {
+    @apply bg-gold-dark;
+  }
+}
+
+/* Salla products list cards inherit gold accents */
+salla-products-list {
+  --s-product-card-title-color: theme('colors.charcoal.DEFAULT');
+  --s-product-card-price-color: theme('colors.gold.dark');
+}

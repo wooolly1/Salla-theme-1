@@ -1,0 +1,73 @@
+{#
+  Site footer: brand blurb, quick links, contact, social, newsletter.
+#}
+<footer class="jawhara-footer">
+    <div class="container mx-auto px-4 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            {# Brand #}
+            <div class="space-y-4">
+                {% if store.logo %}
+                    <img src="{{ store.logo }}" alt="{{ store.name }}" class="h-12 w-auto object-contain"/>
+                {% else %}
+                    <span class="font-display text-2xl text-gold">{{ store.name }}</span>
+                {% endif %}
+                <p class="text-sm opacity-80 leading-relaxed">{{ store.description ?? trans('jawhara.footer_about') }}</p>
+            </div>
+
+            {# Quick links #}
+            <div>
+                <h3 class="footer-heading">{{ trans('jawhara.footer_links') }}</h3>
+                <salla-menu menu="footer"></salla-menu>
+            </div>
+
+            {# Contact #}
+            <div>
+                <h3 class="footer-heading">{{ trans('common.elements.contact_us') }}</h3>
+                <ul class="space-y-3 text-sm opacity-80">
+                    {% if store.contacts.email %}
+                        <li class="flex items-center gap-2"><i class="sicon-email text-gold"></i> <a href="mailto:{{ store.contacts.email }}">{{ store.contacts.email }}</a></li>
+                    {% endif %}
+                    {% if store.contacts.mobile %}
+                        <li class="flex items-center gap-2"><i class="sicon-phone text-gold"></i> <a href="tel:{{ store.contacts.mobile }}" dir="ltr">{{ store.contacts.mobile }}</a></li>
+                    {% endif %}
+                    {% if store.contacts.whatsapp %}
+                        <li class="flex items-center gap-2"><i class="sicon-whatsapp text-gold"></i> <a href="https://wa.me/{{ store.contacts.whatsapp }}" target="_blank" rel="noopener" dir="ltr">{{ store.contacts.whatsapp }}</a></li>
+                    {% endif %}
+                </ul>
+
+                {% if store.social %}
+                    <div class="flex items-center gap-3 mt-5 text-xl">
+                        {% for network, link in store.social %}
+                            {% if link %}
+                                <a href="{{ link }}" target="_blank" rel="noopener" class="footer-social" aria-label="{{ network }}">
+                                    <i class="sicon-{{ network }}"></i>
+                                </a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Newsletter #}
+            <div>
+                <h3 class="footer-heading">{{ trans('jawhara.newsletter_title') }}</h3>
+                <p class="text-sm opacity-80 mb-4">{{ trans('jawhara.newsletter_desc') }}</p>
+                <salla-newsletter class="footer-newsletter"></salla-newsletter>
+            </div>
+        </div>
+    </div>
+
+    {# Payment methods + copyright #}
+    <div class="footer-bottom">
+        <div class="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm opacity-70">© {{ "now"|date("Y") }} {{ store.name }}. {{ trans('jawhara.rights_reserved') }}</p>
+            <div class="footer-payments flex items-center gap-2 opacity-80">
+                <i class="sicon-mada" title="mada"></i>
+                <i class="sicon-visa" title="Visa"></i>
+                <i class="sicon-mastercard" title="Mastercard"></i>
+                <i class="sicon-apple-pay" title="Apple Pay"></i>
+            </div>
+        </div>
+    </div>
+</footer>

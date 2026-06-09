@@ -1,0 +1,260 @@
+{
+    "name": {
+        "ar": "جوهرة",
+        "en": "Jawhara"
+    },
+    "repository": "https://github.com/wooolly1/salla-theme-1",
+    "author_email": "walaa.adas@gmail.com",
+    "features": [
+        "mega-menu",
+        "fonts",
+        "color",
+        "breadcrumb",
+        "unite-cards-height",
+        "menu-images",
+        "filters"
+    ],
+    "settings": [
+        {
+            "id": "header_is_sticky",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-on",
+            "label": "تثبيت القائمة العلوية عند التمرير / Sticky header on scroll",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "topnav_is_dark",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "رأس الصفحة بالوضع الداكن / Dark header",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "footer_is_dark",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-on",
+            "label": "تذييل الصفحة بالوضع الداكن / Dark footer",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "show_breadcrumbs",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-direction",
+            "label": "إظهار مسار التنقل / Show breadcrumbs",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "imageZoom",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-search",
+            "label": "تكبير صورة المنتج عند المرور / Product image zoom on hover",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "enable_add_product_toast",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-bell",
+            "label": "إشعار عند إضافة منتج للسلة / Add-to-cart toast",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        },
+        {
+            "id": "show_certificate_badge",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-shield-check",
+            "label": "إظهار شارة شهادة الأصالة بصفحة المنتج / Authenticity certificate badge",
+            "description": null,
+            "required": false,
+            "value": true,
+            "selected": true
+        }
+    ],
+    "components": [
+        {
+            "key": "a1f0c2d4-0001-4a10-9c01-jawhara000001",
+            "title": {
+                "en": "Hero Banner",
+                "ar": "البانر الرئيسي"
+            },
+            "icon": "sicon-image",
+            "path": "home.hero-slider",
+            "fields": [
+                {
+                    "type": "string",
+                    "id": "title",
+                    "format": "text",
+                    "label": "العنوان الرئيسي / Heading",
+                    "value": "تألقي بأناقة لا تُضاهى"
+                },
+                {
+                    "type": "string",
+                    "id": "subtitle",
+                    "format": "text",
+                    "label": "العنوان الفرعي / Subheading",
+                    "value": "مجموعة مجوهرات فاخرة مصنوعة يدوياً من أجود المعادن والأحجار الكريمة"
+                },
+                {
+                    "type": "string",
+                    "id": "button_text",
+                    "format": "text",
+                    "label": "نص الزر / Button text",
+                    "value": "تسوّقي الآن"
+                },
+                {
+                    "type": "string",
+                    "id": "button_url",
+                    "format": "text",
+                    "label": "رابط الزر / Button URL",
+                    "value": "/"
+                },
+                {
+                    "type": "image",
+                    "id": "background_image",
+                    "format": "image",
+                    "label": "صورة الخلفية / Background image",
+                    "value": null
+                }
+            ]
+        },
+        {
+            "key": "a1f0c2d4-0002-4a10-9c01-jawhara000002",
+            "title": {
+                "en": "Featured Collections",
+                "ar": "المجموعات المميزة"
+            },
+            "icon": "sicon-grid",
+            "path": "home.featured-collections",
+            "fields": [
+                {
+                    "type": "string",
+                    "id": "title",
+                    "format": "text",
+                    "label": "عنوان القسم / Section title",
+                    "value": "تسوّقي حسب المجموعة"
+                },
+                {
+                    "type": "collection",
+                    "id": "categories",
+                    "format": "categories",
+                    "label": "التصنيفات المعروضة / Categories",
+                    "multiple": true,
+                    "value": []
+                }
+            ]
+        },
+        {
+            "key": "a1f0c2d4-0003-4a10-9c01-jawhara000003",
+            "title": {
+                "en": "Products Showcase",
+                "ar": "عرض المنتجات"
+            },
+            "icon": "sicon-bag",
+            "path": "home.products-showcase",
+            "fields": [
+                {
+                    "type": "string",
+                    "id": "title",
+                    "format": "text",
+                    "label": "عنوان القسم / Section title",
+                    "value": "القطع الأكثر تألقاً"
+                },
+                {
+                    "type": "products",
+                    "id": "products",
+                    "format": "products",
+                    "label": "المنتجات المعروضة / Products",
+                    "multiple": true,
+                    "value": []
+                },
+                {
+                    "type": "number",
+                    "id": "limit",
+                    "format": "number",
+                    "label": "عدد المنتجات / Products limit",
+                    "value": 8
+                }
+            ]
+        },
+        {
+            "key": "a1f0c2d4-0004-4a10-9c01-jawhara000004",
+            "title": {
+                "en": "Trust Badges",
+                "ar": "شارات الثقة"
+            },
+            "icon": "sicon-shield-check",
+            "path": "home.trust-badges",
+            "fields": [
+                {
+                    "type": "boolean",
+                    "id": "show_free_shipping",
+                    "format": "switch",
+                    "label": "شحن مجاني / Free shipping",
+                    "value": true
+                },
+                {
+                    "type": "boolean",
+                    "id": "show_authenticity",
+                    "format": "switch",
+                    "label": "شهادة أصالة / Authenticity certificate",
+                    "value": true
+                },
+                {
+                    "type": "boolean",
+                    "id": "show_secure_payment",
+                    "format": "switch",
+                    "label": "دفع آمن / Secure payment",
+                    "value": true
+                },
+                {
+                    "type": "boolean",
+                    "id": "show_gift_wrap",
+                    "format": "switch",
+                    "label": "تغليف هدايا / Gift wrapping",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "key": "a1f0c2d4-0005-4a10-9c01-jawhara000005",
+            "title": {
+                "en": "Testimonials",
+                "ar": "آراء العملاء"
+            },
+            "icon": "sicon-quote",
+            "path": "home.testimonials",
+            "fields": [
+                {
+                    "type": "string",
+                    "id": "title",
+                    "format": "text",
+                    "label": "عنوان القسم / Section title",
+                    "value": "ماذا تقول عميلاتنا"
+                }
+            ]
+        }
+    ]
+}

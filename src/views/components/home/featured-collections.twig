@@ -1,0 +1,33 @@
+{#
+  Featured collections grid.
+  Fields: title, categories (array of {id, name, image, url})
+#}
+{% if categories is not empty %}
+<section class="jawhara-collections py-16">
+    <div class="container mx-auto px-4">
+        {% if title %}
+            <header class="section-header text-center mb-12">
+                <span class="section-eyebrow">{{ trans('jawhara.collections_eyebrow') }}</span>
+                <h2 class="section-title font-display">{{ title }}</h2>
+            </header>
+        {% endif %}
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            {% for category in categories %}
+                <a href="{{ category.url }}" class="collection-card group">
+                    <div class="collection-card__image">
+                        <img src="{{ category.image ?? theme.settings.get('placeholder')|asset }}"
+                             alt="{{ category.name }}"
+                             loading="lazy"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+                    </div>
+                    <div class="collection-card__overlay">
+                        <h3 class="collection-card__title font-display">{{ category.name }}</h3>
+                        <span class="collection-card__cta">{{ trans('jawhara.shop_now') }}</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
